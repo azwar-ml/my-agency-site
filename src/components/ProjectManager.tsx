@@ -61,7 +61,7 @@ export default function ProjectManager({ initialProjects }: ProjectManagerProps)
 
     try {
       const result = await createProject(formData);
-      if (result.success) {
+      if (result.success && result.project) {
         setProjects((prev) => [result.project, ...prev]);
         setShowModal(false);
         (e.target as HTMLFormElement).reset();
